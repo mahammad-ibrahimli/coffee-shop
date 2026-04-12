@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Coffee House</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-coffee"></i> Coffee House</h1>
+            <nav>
+                <a href="/products">Products</a>
+                <a href="/favorites">Favorites</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="container">
+            <div class="error-container">
+                <i class="fas fa-exclamation-triangle error-icon"></i>
+                <h2 th:text="${errorTitle}">Error</h2>
+                <p th:text="${errorMessage}">An error occurred</p>
+                <p class="error-code" th:if="${errorCode}" th:text="'Error Code: ' + ${errorCode}"></p>
+                <a href="/products" class="back-button">Return to Products</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Coffee House. Made with <i class="fas fa-heart"></i></p>
+        </div>
+    </footer>
+</body>
+</html>

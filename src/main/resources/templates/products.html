@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee House</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-coffee"></i> Coffee House</h1>
+            <nav>
+                <a href="/products" class="active">Products</a>
+                <a href="/favorites">Favorites <span id="fav-count">[[${favorites.size()}]]</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="container">
+            <h2 th:if="${showFavoritesOnly}">Your Favorites</h2>
+            <h2 th:unless="${showFavoritesOnly}">Our Coffee</h2>
+            <div class="product-grid">
+                <div th:each="product : ${products}" 
+                     th:if="${!showFavoritesOnly or favorites.contains(product.id)}"
+                     class="product-card">
+                    <a th:href="'/toggle-favorite?id=' + ${product.id}" 
+                       class="like-button"
+                       th:classappend="${favorites.contains(product.id)} ? 'liked' : ''">
+                        <i class="fas fa-heart"></i>
+                    </a>
+                    <img th:src="${product.image}" th:alt="${product.name}" alt="Coffee product" title="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name" th:text="${product.name}">Product Name</h3>
+                        <p class="product-description" th:text="${product.description}">Description</p>
+                        <p class="product-price" th:text="'$' + ${#numbers.formatDecimal(product.price, 1, 2)}">$0.00</p>
+                    </div>
+                </div>
+                <p th:if="${showFavoritesOnly and #lists.isEmpty(favorites)}" 
+                   class="empty-message">No favorites yet. Click the heart icon to add products!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Coffee House. Made with <i class="fas fa-heart"></i></p>
+        </div>
+    </footer>
+</body>
+</html>
