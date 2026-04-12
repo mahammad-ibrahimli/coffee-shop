@@ -2,6 +2,8 @@
 
 A Java-based backend application for a coffee shop with PostgreSQL database integration.
 
+**Note:** This project is written only for the purpose of learning Java Core.
+
 ## Features
 
 - **Product Management**: CRUD operations for coffee products
